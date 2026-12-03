@@ -46,8 +46,11 @@ export default function Instrument3DViewer({ definition }: { definition: Instrum
 
     let disposed = false;
     let frame = 0;
+    const resetStatusFrame = window.requestAnimationFrame(() => {
+      setReady(false);
+      setFailed(false);
+    });
     let renderer: THREE.WebGLRenderer;
-    let controls: OrbitControls;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 20);
     const target = new THREE.Vector3(0, 0.22, 0);
@@ -57,8 +60,8 @@ export default function Instrument3DViewer({ definition }: { definition: Instrum
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
     } catch {
-      setFailed(true);
-      return;
+      const failFrame = window.requestAnimationFrame(() => setFailed(true));
+      return () => window.cancelAnimationFrame(failFrame);
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.setClearColor(0x000000, 0);
@@ -77,7 +80,7 @@ export default function Instrument3DViewer({ definition }: { definition: Instrum
     rim.position.set(1.2, 1.5, 0.4);
     scene.add(rim);
 
-    controls = new OrbitControls(camera, canvas);
+    const controls = new OrbitControls(camera, canvas);
     controls.target.copy(target);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -112,8 +115,6 @@ export default function Instrument3DViewer({ definition }: { definition: Instrum
     observer.observe(canvas.parentElement ?? canvas);
     resize();
 
-    setReady(false);
-    setFailed(false);
     new GLTFLoader().load(
       `/models/${modelId}.glb`,
       (gltf) => {
@@ -136,6 +137,7 @@ export default function Instrument3DViewer({ definition }: { definition: Instrum
 
     return () => {
       disposed = true;
+      window.cancelAnimationFrame(resetStatusFrame);
       observer.disconnect();
       controls.removeEventListener("change", invalidate);
       controls.dispose();

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { z } from "zod";
-import { instruments } from "@/data/instruments/violao";
+import { families } from "@/data/instruments/families";
 import type { InstrumentDefinition } from "@/data/instruments/types";
 import { OTHER_OPTION_ID } from "@/data/instruments/values";
 import type { FieldValue, UploadedImage } from "@/data/instruments/values";
@@ -35,7 +35,7 @@ const fieldValueSchema = z.object({
 
 const orderSchema = z.object({
   locale: z.enum(["pt", "en"]),
-  instrumentId: z.literal("violao-aco"),
+  instrumentId: z.string().min(1).max(60),
   modelId: z.string().max(40),
   values: z.record(z.string().max(60), fieldValueSchema),
   extra: z
@@ -133,6 +133,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = orderSchema.safeParse(body);
   if (!parsed.success) {
+    console.warn("[pedido] rejected invalid request body");
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
   const data = parsed.data;
@@ -147,12 +148,22 @@ export async function POST(request: Request) {
   }
 
   if (!(await verifyTurnstile(data.turnstileToken, ip))) {
+    console.warn("[pedido] rejected failed Turnstile verification");
     return NextResponse.json({ error: "turnstile" }, { status: 403 });
   }
 
-  const definition = instruments[data.instrumentId];
+  const definition = families
+    .flatMap((family) => family.variants ?? [])
+    .find((variant) => variant.definition?.id === data.instrumentId)
+    ?.definition;
+  if (!definition) {
+    console.warn("[pedido] rejected unknown instrument definition");
+    return NextResponse.json({ error: "invalid_instrument" }, { status: 400 });
+  }
+
   const model = getModel(definition, data.modelId);
   if (!model) {
+    console.warn("[pedido] rejected unknown model for instrument");
     return NextResponse.json({ error: "invalid_model" }, { status: 400 });
   }
 
@@ -176,6 +187,7 @@ export async function POST(request: Request) {
 
   const semantic = validateValues(definition, values, extra.references);
   if (!semantic.ok) {
+    console.warn("[pedido] rejected invalid configuration:", semantic.reason);
     return NextResponse.json(
       { error: "invalid_values", detail: semantic.reason },
       { status: 400 },

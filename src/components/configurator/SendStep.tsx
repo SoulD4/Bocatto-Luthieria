@@ -28,7 +28,9 @@ export default function SendStep({
   const extra = useConfigurator((s) => s.extra);
 
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<"generic" | "rate" | null>(null);
+  const [submitError, setSubmitError] = useState<
+    "generic" | "rate" | "turnstile" | "invalid" | "pdf" | null
+  >(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [token, setToken] = useState("");
   const [customer, setCustomer] = useState({
@@ -75,13 +77,32 @@ export default function SendStep({
           turnstileToken: token,
         }),
       });
+      const payload = (await res.json().catch(() => null)) as Record<string, unknown> | null;
       if (res.status === 429) {
         setSubmitError("rate");
         return;
       }
-      if (!res.ok) throw new Error(String(res.status));
-      const data = (await res.json()) as OrderResult;
-      onSuccess(data);
+      if (!res.ok) {
+        const error = typeof payload?.error === "string" ? payload.error : "";
+        if (error === "turnstile") setSubmitError("turnstile");
+        else if (error === "pdf_failed") setSubmitError("pdf");
+        else if (["invalid", "invalid_instrument", "invalid_model", "invalid_values"].includes(error))
+          setSubmitError("invalid");
+        else setSubmitError("generic");
+        return;
+      }
+      if (
+        !payload ||
+        typeof payload.order !== "string" ||
+        typeof payload.whatsappUrl !== "string"
+      ) {
+        throw new Error("Invalid order response");
+      }
+      onSuccess({
+        order: payload.order,
+        pdfUrl: typeof payload.pdfUrl === "string" ? payload.pdfUrl : null,
+        whatsappUrl: payload.whatsappUrl,
+      });
     } catch {
       setSubmitError("generic");
     } finally {
@@ -186,6 +207,15 @@ export default function SendStep({
           )}
           {submitError === "rate" && (
             <p className="text-red-400/90 text-sm">{t("rateLimited")}</p>
+          )}
+          {submitError === "turnstile" && (
+            <p className="text-red-400/90 text-sm">{t("turnstileError")}</p>
+          )}
+          {submitError === "invalid" && (
+            <p className="text-red-400/90 text-sm">{t("invalidOrder")}</p>
+          )}
+          {submitError === "pdf" && (
+            <p className="text-red-400/90 text-sm">{t("pdfGenerationError")}</p>
           )}
         </div>
       </form>
