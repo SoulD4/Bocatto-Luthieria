@@ -117,6 +117,7 @@
     "uploadRemove": "Remove",
     "requiredField": "Pick an option to continue.",
     "optionalBadge": "Optional",
+    "optionalStepHint": "Every choice in this step is optional. You can continue without selecting anything.",
     "customBadge": "Custom",
     "freeTextPlaceholder": "Write here (optional)…",
     "referencesTitle": "References & notes",

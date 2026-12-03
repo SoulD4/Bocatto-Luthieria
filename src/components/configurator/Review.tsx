@@ -67,8 +67,9 @@ export default function Review({
               alt={model.name}
               fill
               sizes="(max-width: 768px) 100vw, 896px"
+              quality={92}
               className="object-cover sm:object-contain"
-              priority
+              fetchPriority="high"
             />
             <div
               aria-hidden

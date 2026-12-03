@@ -117,6 +117,7 @@
     "uploadRemove": "Remover",
     "requiredField": "Escolha uma opção para continuar.",
     "optionalBadge": "Opcional",
+    "optionalStepHint": "Todas as escolhas desta etapa são opcionais. Você pode avançar sem selecionar nada.",
     "customBadge": "Personalizado",
     "freeTextPlaceholder": "Escreva aqui (opcional)…",
     "referencesTitle": "Referências e observações",

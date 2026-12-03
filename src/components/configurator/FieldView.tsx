@@ -62,9 +62,8 @@ function ImageCard({
           alt={label}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${
-            active ? "scale-[1.03]" : ""
-          }`}
+          quality={92}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
         {/* Legibility gradient behind the label */}
         <span
