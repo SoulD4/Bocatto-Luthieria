@@ -149,10 +149,100 @@ nylon.steps.find((step) => step.id === "nutRastilho")?.fields.push({
 
 export const violaoNylon = nylon;
 
-/** Nylon Flat is a distinct guitar type using the nylon option set. */
-export const violaoNylonFlat: InstrumentDefinition = {
-  ...structuredClone(nylon),
-  id: "violao-nylon-flat",
-  family: "violao-nylon-flat",
-  name: { pt: "Nylon Flat", en: "Nylon Flat" },
+const findChoice = (definition: InstrumentDefinition, id: string): ChoiceField => {
+  const field = definition.steps.flatMap((step) => step.fields).find((item) => item.id === id);
+  if (!field || field.kind !== "choice") {
+    throw new Error(`Expected choice field "${id}" in ${definition.id}`);
+  }
+  return field;
 };
+
+const findStep = (definition: InstrumentDefinition, id: string) => {
+  const step = definition.steps.find((item) => item.id === id);
+  if (!step) throw new Error(`Expected step "${id}" in ${definition.id}`);
+  return step;
+};
+
+const localizedOption = (id: string, pt: string, en: string, image?: string): Option => ({
+  id,
+  label: { pt, en },
+  ...(image ? { image } : {}),
+});
+
+/** Nylon Flat has its own ordered option flow, reusing matching Nylon and steel choices. */
+const nylonFlat = structuredClone(nylon);
+nylonFlat.id = "violao-nylon-flat";
+nylonFlat.family = "violao-nylon-flat";
+nylonFlat.name = { pt: "Violão Flat", en: "Flat Guitar" };
+nylonFlat.models = [
+  {
+    id: "flat-solid",
+    name: "Bocatto Flat Sólid",
+    scale: "Não informada",
+    image: "/refs/modelos/classic-t-blueprint.webp",
+    description: {
+      pt: "Modelo único do configurador de Violão Flat.",
+      en: "The single model in the Flat Guitar configurator.",
+    },
+    characteristics: [{ pt: "Cordas de nylon", en: "Nylon strings" }],
+  },
+];
+
+nylonFlat.steps = nylonFlat.steps.filter(
+  (step) => !["roseta", "cutaway", "armRest"].includes(step.id),
+);
+
+const bodyStep = findStep(nylonFlat, "fundoLateral");
+bodyStep.id = "corpo";
+bodyStep.title = { pt: "Corpo", en: "Body" };
+bodyStep.intro = {
+  pt: "Escolha a madeira do corpo do seu Violão Flat.",
+  en: "Choose the body wood for your Flat Guitar.",
+};
+const bodyField = findChoice(nylonFlat, "fundoLateral");
+bodyField.id = "corpo";
+bodyField.label = { pt: "Madeira do corpo", en: "Body wood" };
+bodyField.options = [
+  localizedOption("marupa", "Marupá", "Marupá"),
+  localizedOption("cedro-rosa", "Cedro Rosa", "Pink Cedar"),
+  localizedOption("mogno", "Mogno", "Mahogany", "/refs/fundo/mogno.webp"),
+  localizedOption("caxeta", "Caxeta", "Caxeta"),
+  localizedOption("freijo", "Freijó", "Freijó"),
+];
+
+findChoice(nylonFlat, "tampo").options = [
+  localizedOption("abeto", "Abeto", "Spruce", "/refs/tampo/abeto-alemao.webp"),
+  localizedOption("red-cedar", "Red Cedar", "Red Cedar", "/refs/tampo/red-cedar.webp"),
+  localizedOption("mogno", "Mogno", "Mahogany", "/refs/tampo/mogno.webp"),
+  localizedOption("caxeta", "Caxeta", "Caxeta"),
+  localizedOption("cedro-rosa", "Cedro Rosa", "Pink Cedar"),
+  localizedOption("freijo", "Freijó", "Freijó"),
+];
+
+findChoice(nylonFlat, "filetes").options = [
+  localizedOption("madre-perola", "Madrepérola", "Mother of Pearl", "/refs/filetes/madre-perola.webp"),
+  localizedOption("tortoise", "Tortoise", "Tortoise", "/refs/filetes/tortoise.webp"),
+  localizedOption("abalone", "Abalone", "Abalone", "/refs/filetes/abalone.webp"),
+];
+
+const steelMarkerStep = structuredClone(findStep(violaoAco, "marcacao"));
+const markerIndex = nylonFlat.steps.findIndex((step) => step.id === "marcacao");
+nylonFlat.steps[markerIndex] = steelMarkerStep;
+
+const shieldStep = structuredClone(findStep(violaoAco, "escudo"));
+findChoice({ ...nylonFlat, steps: [shieldStep] }, "escudo").options = [
+  localizedOption("com-escudo", "Com escudo", "With pickguard", "/refs/escudo/gota-preto.webp"),
+  localizedOption("sem-escudo", "Sem escudo", "Without pickguard", "/refs/escudo/sem-escudo.webp"),
+];
+nylonFlat.steps.splice(markerIndex + 1, 0, shieldStep);
+
+findChoice(nylonFlat, "headstock").options.push(
+  localizedOption("padrao-guitarra", "Padrão de Guitarra", "Standard Guitar", "/refs/headstock/modelo-1.webp"),
+);
+
+findChoice(nylonFlat, "captacao").options = [
+  localizedOption("fornecida-cliente", "Fornecida pelo cliente", "Provided by the customer"),
+  localizedOption("a-combinar", "A combinar", "To be agreed"),
+];
+
+export const violaoNylonFlat = nylonFlat;
