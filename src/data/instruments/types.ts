@@ -21,7 +21,7 @@ export type ChoiceField = {
   /** Every choice field gets an "Other" option unless explicitly disabled. */
   allowOther?: boolean;
   /** Render only when another field currently has the given option selected. */
-  visibleWhen?: { fieldId: string; equals: string };
+  visibleWhen?: { fieldId: string; equals: string | string[] };
 };
 
 export type TextField = {

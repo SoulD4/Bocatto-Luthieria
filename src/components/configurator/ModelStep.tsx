@@ -59,9 +59,8 @@ export default function ModelStep({
                   alt={model.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
-                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-                    active ? "scale-[1.02]" : ""
-                  }`}
+                  quality={92}
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <AnimatePresence>
                   {active && (

@@ -42,7 +42,10 @@ export function isFieldVisible(
   values: Record<string, FieldValue>,
 ): boolean {
   if (!field.visibleWhen) return true;
-  return values[field.visibleWhen.fieldId]?.optionId === field.visibleWhen.equals;
+  const selected = values[field.visibleWhen.fieldId]?.optionId;
+  return Array.isArray(field.visibleWhen.equals)
+    ? field.visibleWhen.equals.includes(selected ?? "")
+    : selected === field.visibleWhen.equals;
 }
 
 export function visibleFields(

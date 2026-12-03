@@ -150,8 +150,9 @@ export default function InstrumentCarousel({ alt }: { alt: string }) {
               alt={`${alt} ${i + 1}`}
               fill
               sizes="(max-width: 768px) 86vw, 420px"
+              quality={92}
               className="object-cover"
-              priority={i === 0}
+              fetchPriority={i === 0 ? "high" : "auto"}
               // The second slide peeks into view — eager avoids an LCP warning.
               loading={i <= 1 ? "eager" : "lazy"}
             />

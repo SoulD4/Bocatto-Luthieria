@@ -2,12 +2,18 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import type { InstrumentDefinition } from "@/data/instruments/types";
 import type { Locale } from "@/i18n/routing";
 import { useConfigurator } from "@/store/configurator";
 import { buildSummary, getModel, type SummaryEntry } from "@/lib/summary";
+
+const Instrument3DViewer = dynamic(() => import("./Instrument3DViewer"), {
+  ssr: false,
+  loading: () => <div className="mb-6 h-[360px] animate-pulse rounded-lg border border-line/60 bg-surface/50" />,
+});
 
 export type OrderResult = {
   order: string;
@@ -58,6 +64,8 @@ export default function Review({
       </h2>
       <p className="text-muted text-sm md:text-base mb-8">{t("reviewSubtitle")}</p>
 
+      <Instrument3DViewer definition={definition} />
+
       {/* Model hero — the official technical blueprint */}
       <section className="relative overflow-hidden rounded-lg border border-line mb-6 bg-ink">
         {model && (
@@ -67,8 +75,9 @@ export default function Review({
               alt={model.name}
               fill
               sizes="(max-width: 768px) 100vw, 896px"
+              quality={92}
               className="object-cover sm:object-contain"
-              priority
+              fetchPriority="high"
             />
             <div
               aria-hidden

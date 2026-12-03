@@ -31,43 +31,53 @@ export default function AboutPage({
   return (
     <div className="pt-16">
       {/* História */}
-      <section className="mx-auto max-w-4xl px-5 py-20 md:py-24">
-        <Reveal>
-          <p className="text-gold text-xs uppercase tracking-[0.35em] mb-6 text-center">
-            {t("kicker")}
-          </p>
-          <h1 className="[font-family:var(--font-display)] text-4xl md:text-5xl text-center mb-12">
-            {t("historyTitle")}
-          </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="space-y-6 text-lg text-cream/85 leading-relaxed">
-            <p>{t("historyBody1")}</p>
-            <p>{t("historyBody2")}</p>
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+          <div>
+            <Reveal>
+              <p className="text-gold text-xs uppercase tracking-[0.35em] mb-6">
+                {t("kicker")}
+              </p>
+              <h1 className="[font-family:var(--font-display)] text-4xl md:text-5xl mb-8">
+                {t("historyTitle")}
+              </h1>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="space-y-5 text-base md:text-lg text-cream/85 leading-relaxed">
+                <p>{t("historyBody1")}</p>
+                <p>{t("historyBody2")}</p>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <Image
-            src="/brand/wood-engraving.jpg"
-            alt="Bocatto gravado em madeira"
-            width={1200}
-            height={1200}
-            className="mt-12 mx-auto w-full max-w-xl rounded-md border border-line/60 shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
-          />
-        </Reveal>
+          <Reveal delay={0.15}>
+            <div className="relative mx-auto max-w-lg rounded-lg border border-gold/25 bg-surface p-3 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+              <Image
+                src="/brand/wood-engraving.jpg"
+                alt="Bocatto gravado em madeira"
+                width={1200}
+                height={1200}
+                fetchPriority="high"
+                className="aspect-square w-full rounded-md object-cover"
+              />
+              <span aria-hidden className="absolute -bottom-3 -left-3 h-16 w-16 border-b border-l border-gold/60" />
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <div className="gold-line mx-auto max-w-3xl" />
 
       {/* Filosofia */}
-      <section className="mx-auto max-w-4xl px-5 py-20">
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <Reveal>
-          <h2 className="[font-family:var(--font-display)] text-3xl md:text-4xl mb-6 text-center">
-            {t("philosophyTitle")}
-          </h2>
-          <p className="text-muted text-lg leading-relaxed text-center max-w-2xl mx-auto">
-            {t("philosophyBody")}
-          </p>
+          <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16">
+            <h2 className="[font-family:var(--font-display)] text-3xl md:text-4xl">
+              {t("philosophyTitle")}
+            </h2>
+            <p className="border-l border-gold/50 pl-6 text-muted text-lg leading-relaxed">
+              {t("philosophyBody")}
+            </p>
+          </div>
         </Reveal>
       </section>
 

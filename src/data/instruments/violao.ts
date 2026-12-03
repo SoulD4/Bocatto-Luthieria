@@ -148,6 +148,7 @@ export const violaoAco: InstrumentDefinition = {
           required: true,
           allowOther: true,
           options: [
+            { id: "pau-ferro", label: { pt: "Pau Ferro", en: "Pau ferro" }, image: "/refs/escala/pau-ferro.webp" },
             { id: "jacaranda", label: { pt: "Jacarandá", en: "Rosewood (Jacarandá)" }, image: "/refs/fundo/jacaranda.webp" },
             { id: "mogno", label: { pt: "Mogno", en: "Mahogany" }, image: "/refs/fundo/mogno.webp" },
             { id: "maple", label: { pt: "Maple", en: "Maple" }, image: "/refs/fundo/maple.webp" },
@@ -168,6 +169,7 @@ export const violaoAco: InstrumentDefinition = {
           kind: "choice",
           id: "braco",
           label: { pt: "Madeira do braço", en: "Neck wood" },
+          required: true,
           allowOther: true,
           options: [
             { id: "mogno", label: { pt: "Mogno", en: "Mahogany" }, image: "/refs/braco/mogno.webp" },
@@ -190,6 +192,7 @@ export const violaoAco: InstrumentDefinition = {
           kind: "choice",
           id: "escala",
           label: { pt: "Madeira da escala", en: "Fretboard wood" },
+          required: true,
           allowOther: true,
           options: [
             { id: "ebano", label: { pt: "Ébano", en: "Ebony" }, image: "/refs/escala/ebano.webp" },
@@ -213,6 +216,7 @@ export const violaoAco: InstrumentDefinition = {
           kind: "choice",
           id: "cavalete",
           label: { pt: "Madeira do cavalete", en: "Bridge wood" },
+          required: true,
           allowOther: true,
           options: [
             { id: "ebano", label: { pt: "Ébano", en: "Ebony" }, image: "/refs/cavalete/ebano.webp" },
@@ -235,6 +239,7 @@ export const violaoAco: InstrumentDefinition = {
           kind: "choice",
           id: "roseta",
           label: { pt: "Estilo da roseta", en: "Rosette style" },
+          required: true,
           allowOther: true,
           options: [
             { id: "jacaranda-exclusiva", label: { pt: "Jacarandá Exclusiva", en: "Exclusive rosewood" }, image: "/refs/roseta/jacaranda-exclusiva.webp" },
@@ -256,6 +261,7 @@ export const violaoAco: InstrumentDefinition = {
           kind: "choice",
           id: "filetes",
           label: { pt: "Material dos filetes", en: "Binding material" },
+          required: true,
           allowOther: true,
           options: [
             { id: "jacaranda", label: { pt: "Jacarandá", en: "Rosewood (Jacarandá)" }, image: "/refs/filetes/jacaranda.webp" },
@@ -481,6 +487,16 @@ export const violaoAco: InstrumentDefinition = {
             { id: "brilho", label: { pt: "Brilho", en: "Gloss" }, image: "/refs/acabamento/brilho.webp" },
             { id: "semi-brilho", label: { pt: "Semi Brilho", en: "Semi-gloss" }, image: "/refs/acabamento/semi-brilho.webp" },
             { id: "fosco", label: { pt: "Fosco", en: "Matte" }, image: "/refs/acabamento/fosco.webp" },
+          ],
+        },
+        {
+          kind: "choice",
+          id: "tipoAcabamento",
+          label: { pt: "Tipo de acabamento", en: "Finish type" },
+          allowOther: true,
+          options: [
+            { id: "nitrocelulose", label: { pt: "Nitrocelulose", en: "Nitrocellulose" } },
+            { id: "pu", label: { pt: "PU", en: "Polyurethane" } },
           ],
         },
       ],

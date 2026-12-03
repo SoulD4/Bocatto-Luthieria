@@ -18,6 +18,8 @@ export default function StepView({
   const t = useTranslations("config");
   const lang = useLocale() as Locale;
   const values = useConfigurator((s) => s.values);
+  const fields = visibleFields(step, values);
+  const allOptional = fields.length > 0 && fields.every((field) => field.kind === "text" || !field.required);
 
   return (
     <motion.div
@@ -34,9 +36,12 @@ export default function StepView({
           {step.intro[lang]}
         </p>
       )}
+      {allOptional && (
+        <p className="-mt-4 mb-8 text-xs text-muted/80">{t("optionalStepHint")}</p>
+      )}
 
       <div className="space-y-10">
-        {visibleFields(step, values).map((field) => (
+        {fields.map((field) => (
           <FieldView
             key={field.id}
             field={field}

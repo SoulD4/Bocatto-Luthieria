@@ -62,9 +62,8 @@ function ImageCard({
           alt={label}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${
-            active ? "scale-[1.03]" : ""
-          }`}
+          quality={92}
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
         {/* Legibility gradient behind the label */}
         <span
@@ -174,14 +173,24 @@ function ChoiceFieldView({ field, error }: { field: ChoiceField; error?: string 
       {hasImages ? (
         <div className="grid gap-3 md:gap-4 grid-cols-2 lg:grid-cols-3">
           {field.options.map((opt) => (
-            <ImageCard
-              key={opt.id}
-              image={opt.image ?? OTHER_IMAGE}
-              label={opt.label[lang]}
-              sublabel={opt.description?.[lang]}
-              active={selected === opt.id}
-              onClick={() => toggle(opt.id)}
-            />
+            opt.image ? (
+              <ImageCard
+                key={opt.id}
+                image={opt.image}
+                label={opt.label[lang]}
+                sublabel={opt.description?.[lang]}
+                active={selected === opt.id}
+                onClick={() => toggle(opt.id)}
+              />
+            ) : (
+              <TextCard
+                key={opt.id}
+                label={opt.label[lang]}
+                description={opt.description?.[lang]}
+                active={selected === opt.id}
+                onClick={() => toggle(opt.id)}
+              />
+            )
           ))}
           {allowOther && (
             <ImageCard

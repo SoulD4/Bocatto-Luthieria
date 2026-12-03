@@ -1,6 +1,7 @@
 import type { Localized } from "@/data/catalog";
 import type { InstrumentDefinition } from "./types";
 import { instruments } from "./violao";
+import { violaoNylon, violaoNylonFlat } from "./violaoNylon";
 
 /**
  * Catalog of instrument families offered by the workshop — the very first
@@ -58,10 +59,16 @@ export const families: InstrumentFamily[] = [
           pt: "Calor e intimidade — a voz do clássico, da bossa e do choro.",
           en: "Warmth and intimacy — the voice of classical, bossa and choro.",
         },
-        comingSoonNote: {
-          pt: "Estamos finalizando os modelos de violões de nylon.",
-          en: "We are finishing the nylon guitar models.",
+        definition: violaoNylon,
+      },
+      {
+        id: "nylon-flat",
+        name: { pt: "Nylon Flat", en: "Nylon Flat" },
+        description: {
+          pt: "Um tipo próprio de violão de nylon, com configuração dedicada.",
+          en: "A distinct type of nylon-string guitar with its own configuration flow.",
         },
+        definition: violaoNylonFlat,
       },
     ],
   },
