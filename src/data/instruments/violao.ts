@@ -148,7 +148,7 @@ export const violaoAco: InstrumentDefinition = {
           required: true,
           allowOther: true,
           options: [
-            { id: "pau-ferro", label: { pt: "Pau Ferro", en: "Pau ferro" }, image: "/refs/escala/pau-ferro.webp" },
+            { id: "pau-ferro", label: { pt: "Pau Ferro", en: "Pau ferro" }, image: "/refs/fundo/pau-ferro.webp" },
             { id: "jacaranda", label: { pt: "Jacarandá", en: "Rosewood (Jacarandá)" }, image: "/refs/fundo/jacaranda.webp" },
             { id: "mogno", label: { pt: "Mogno", en: "Mahogany" }, image: "/refs/fundo/mogno.webp" },
             { id: "maple", label: { pt: "Maple", en: "Maple" }, image: "/refs/fundo/maple.webp" },

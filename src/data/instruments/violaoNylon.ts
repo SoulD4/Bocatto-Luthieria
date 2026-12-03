@@ -11,7 +11,7 @@ nylon.models = [
     id: "classic-t",
     name: "Bocatto Classic T",
     scale: "650 mm",
-    image: "/refs/modelos/classic-t.png",
+    image: "/refs/modelos/classic-t-blueprint.webp",
     description: {
       pt: "Violão clássico de nylon Bocatto.",
       en: "Bocatto classical nylon-string guitar.",
@@ -21,8 +21,8 @@ nylon.models = [
   {
     id: "classic-concert",
     name: "Bocatto Classic Concert",
-    scale: "650 mm",
-    image: "/refs/modelos/classic-concert.webp",
+    scale: "628 mm",
+    image: "/refs/modelos/classic-concert-blueprint.webp",
     description: {
       pt: "Violão clássico de nylon Bocatto.",
       en: "Bocatto classical nylon-string guitar.",
@@ -53,11 +53,10 @@ const set = (id: string, options: Option[], required = true) => {
 set("tampo", [
   option("abeto-alemao", "Abeto Alemão", "/refs/tampo/abeto-alemao.webp"),
   option("red-cedar", "Red Cedar", "/refs/tampo/red-cedar.webp"),
-  // The Kiri photo is pending: image generation was blocked by AI Gateway billing.
-  option("kiri", "Kiri Japonês"),
+  option("kiri", "Kiri Japonês", "/refs/tampo/kiri.webp"),
 ]);
 set("fundoLateral", [
-  option("pau-ferro", "Pau Ferro", "/refs/escala/pau-ferro.webp"),
+  option("pau-ferro", "Pau Ferro", "/refs/fundo/pau-ferro.webp"),
   option("jacaranda", "Jacarandá", "/refs/fundo/jacaranda.webp"),
   option("mogno", "Mogno", "/refs/fundo/mogno.webp"),
   option("maple", "Maple", "/refs/fundo/maple.webp"),
@@ -66,26 +65,26 @@ set("fundoLateral", [
 set("filetes", [
   option("jacaranda", "Jacarandá", "/refs/filetes/jacaranda.webp"),
   option("maple", "Maple", "/refs/filetes/maple.webp"),
-  option("imbuia", "Imbuia", "/refs/fundo/imbuia.webp"),
-  option("ornamento-tampo", "Ornamento de Tampo", "/refs/filetes/ornamento-tampo.jpg"),
+  option("imbuia", "Imbuia", "/refs/filetes/imbuia.webp"),
+  option("ornamento-tampo", "Ornamento de Tampo", "/refs/filetes/ornamento-tampo.webp"),
 ]);
 set("marcacao", [
   option("dots-6mm", "Dot 6 mm", "/refs/marcacao/dots-6mm.webp"),
-  option("marcacao-superior-2mm", "Marcação Superior 2 mm"),
-  option("sem-marcacao", "Sem Marcação"),
+  option("marcacao-superior-2mm", "Marcação Superior 2 mm", "/refs/marcacao/superior-2mm.webp"),
+  option("sem-marcacao", "Sem Marcação", "/refs/marcacao/sem-marcacao.webp"),
 ]);
 set("cutaway", [
   option("sem-cutaway", "Sem Cutaway", "/refs/cutaway/sem-cutaway.webp"),
-  option("falso-cutaway", "Falso Cutaway"),
+  option("falso-cutaway", "Falso Cutaway", "/refs/cutaway/falso-cutaway.webp"),
 ]);
 set("headstock", [
-  option("modelo-1", "Modelo 1", "/refs/headstock/nylon-modelo-1.jpg"),
-  option("modelo-2", "Modelo 2"),
+  option("modelo-1", "Modelo 1", "/refs/headstock/nylon-modelo-1.webp"),
+  option("modelo-2", "Modelo 2", "/refs/headstock/nylon-modelo-2.webp"),
 ]);
 set("tarraxas", [
-  option("ratio-18", "Ratio 18:1"),
-  option("ratio-18-rolamento", "Ratio 18:1 com rolamento"),
-  option("fornecer", "Fornecer Tarraxa"),
+  option("ratio-18", "Ratio 18:1", "/refs/tarraxas/nylon-ratio-18.webp"),
+  option("ratio-18-rolamento", "Ratio 18:1 com rolamento", "/refs/tarraxas/nylon-ratio-18-bearing.webp"),
+  option("fornecer", "Fornecer Tarraxa", "/refs/tarraxas/nylon-fornecer.webp"),
 ]);
 set(
   "tarraxasAcabamento",
